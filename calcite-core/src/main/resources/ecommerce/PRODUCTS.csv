@@ -1,0 +1,4 @@
+ID:int,TITLE:string,CATEGORY:string,PRICE:decimal
+10,"机械键盘","外设",399.00
+11,"显示器","外设",1299.00
+12,"咖啡豆","食品",89.00

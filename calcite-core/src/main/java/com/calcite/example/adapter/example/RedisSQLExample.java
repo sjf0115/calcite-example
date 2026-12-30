@@ -1,6 +1,5 @@
 package com.calcite.example.adapter.example;
 
-import com.calcite.example.example.CsvAdapterExample;
 import org.apache.calcite.util.Source;
 import org.apache.calcite.util.Sources;
 
@@ -54,7 +53,7 @@ public class RedisSQLExample {
 
     // 获取模型文件路径
     private static String getModelPath (String model) {
-        Source source = Sources.of(CsvAdapterExample.class.getResource("/" + model));
+        Source source = Sources.of(RedisSQLExample.class.getResource("/" + model));
         return source.file().getAbsolutePath();
     }
 }

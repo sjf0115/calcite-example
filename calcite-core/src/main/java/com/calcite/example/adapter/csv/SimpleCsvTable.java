@@ -113,7 +113,9 @@ public class SimpleCsvTable extends AbstractTable implements ScannableTable {
                         fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.VARCHAR);
                         break;
                     case "char":
-                        fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.CHAR);
+                        // CHAR 必须指定长度，否则默认长度为 1 会截断多字符值
+                        fieldSqlType = typeFactory.createTypeWithNullability(
+                                typeFactory.createSqlType(SqlTypeName.CHAR, 255), true);
                         break;
                     case "int":
                         fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.INTEGER);
@@ -126,6 +128,18 @@ public class SimpleCsvTable extends AbstractTable implements ScannableTable {
                         break;
                     case "double":
                         fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.DOUBLE);
+                        break;
+                    case "decimal":
+                        // DECIMAL 需要指定精度与标度，否则默认标度为 0 会丢失小数位
+                        fieldSqlType = typeFactory.createTypeWithNullability(
+                                typeFactory.createSqlType(SqlTypeName.DECIMAL, 10, 2), true);
+                        break;
+                    case "date":
+                        fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.DATE);
+                        break;
+                    case "boolean":
+                        // 与 AbstractRowConverter 的 BOOLEAN 处理对齐，避免表头声明 boolean 却被当作 VARCHAR
+                        fieldSqlType = toNullableRelDataType(typeFactory, SqlTypeName.BOOLEAN);
                         break;
                     default:
                         LOG.warn("Found unknown type: {} in file: {} for column: {}. Will assume the type of column is string.",

@@ -45,7 +45,8 @@ public class SimpleCsvSchema extends AbstractSchema {
             }
             // 根据文件创建对应的 Table
             final Table table = new SimpleCsvTable(source);
-            builder.put(csvSource.relative(baseSource).path(), table);
+            String tableName = csvSource.relative(baseSource).path();
+            builder.put(tableName, table);
         }
         return builder.build();
     }

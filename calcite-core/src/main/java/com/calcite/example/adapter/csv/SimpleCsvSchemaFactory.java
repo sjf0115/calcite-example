@@ -18,13 +18,11 @@ import java.util.Map;
 public class SimpleCsvSchemaFactory implements SchemaFactory {
     // 单例模式
     public static final SimpleCsvSchemaFactory INSTANCE = new SimpleCsvSchemaFactory();
-    private SimpleCsvSchemaFactory() {
-
-    }
+    private SimpleCsvSchemaFactory() {}
 
     @Override
     public Schema create(SchemaPlus parentSchema, String name, Map<String, Object> operand) {
-        // 自定义参数
+        // 自定义参数：csv 路径
         final String directory = (String) operand.get("directory");
         // CSV 文件
         final File base = (File) operand.get(ModelHandler.ExtraOperand.BASE_DIRECTORY.camelName);

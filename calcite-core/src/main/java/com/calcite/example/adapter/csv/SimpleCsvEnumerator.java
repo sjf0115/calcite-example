@@ -62,6 +62,10 @@ public class SimpleCsvEnumerator<E> implements Enumerator<E> {
                     reader.close();
                     return false;
                 }
+                // 跳过空行（如文件尾部空行），避免后续按下标转换时越界
+                if (row.length == 0) {
+                    continue;
+                }
                 // 读取出来的都是 String 需要转换为对应的数据类型
                 current = rowConverter.convertRow(row);
                 return true;

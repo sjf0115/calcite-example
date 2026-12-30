@@ -1,0 +1,4 @@
+ID:int,NAME:string,REGION:string,TENANT_ID:int
+1,"张三","华东",100
+2,"李四","华北",100
+3,"王五","华南",200

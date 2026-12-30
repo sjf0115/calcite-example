@@ -23,7 +23,9 @@ public class SimpleRowConverter extends AbstractRowConverter<@Nullable Object[]>
     public @Nullable Object[] convertRow(@Nullable String[] rows) {
         final @Nullable Object[] objects = new Object[fieldTypes.size()];
         for (int i = 0; i < fieldTypes.size(); i++) {
-            objects[i] = convert(fieldTypes.get(i), rows[i]);
+            // 数据行列数可能少于表头（脏数据/尾随空行），缺失列补 null，避免越界
+            String value = (rows != null && i < rows.length) ? rows[i] : null;
+            objects[i] = convert(fieldTypes.get(i), value);
         }
         return objects;
     }

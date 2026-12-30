@@ -3,6 +3,8 @@ package com.calcite.example.adapter.csv;
 import org.apache.calcite.rel.type.RelDataType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 /**
  * 功能：行转换器-简单实现 SQL 数据类型转换为 Java 数据类型
@@ -45,6 +47,18 @@ public abstract class AbstractRowConverter<E> {
                     return null;
                 }
                 return Double.parseDouble(string);
+            case DECIMAL:
+                // Calcite 内部 DECIMAL 用 BigDecimal 表示，不是 Double
+                if (string.length() == 0) {
+                    return null;
+                }
+                return new BigDecimal(string);
+            case DATE:
+                // Calcite 内部 DATE 用 int(epoch day) 表示，即距 1970-01-01 的天数
+                if (string.length() == 0) {
+                    return null;
+                }
+                return (int) LocalDate.parse(string).toEpochDay();
             case VARCHAR:
             default:
                 return string;
