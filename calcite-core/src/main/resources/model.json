@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "defaultSchema": "test",
+  "schemas": [
+    {
+      "name": "test",
+      "type": "custom",
+      "factory": "com.calcite.example.adapter.csv.SimpleCsvSchemaFactory",
+      "operand": {
+        "directory": "sales"
+      }
+    }
+  ]
+}
