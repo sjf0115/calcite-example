@@ -1,8 +1,6 @@
 package com.calcite.example.parse.config;
 
 import com.google.common.collect.ImmutableSet;
-import org.apache.calcite.avatica.util.Casing;
-import org.apache.calcite.avatica.util.Quoting;
 import org.apache.calcite.config.CharLiteralStyle;
 import org.apache.calcite.sql.SqlNode;
 import org.apache.calcite.sql.parser.SqlParseException;

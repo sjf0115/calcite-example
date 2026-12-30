@@ -5,9 +5,7 @@ import org.apache.calcite.linq4j.Linq4j;
 import org.apache.commons.lang3.StringUtils;
 import redis.clients.jedis.Jedis;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 功能：Redis 读取迭代器 Enumerator
